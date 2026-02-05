@@ -1,0 +1,72 @@
+<div class="dialog-header premium-header">
+    <h2 mat-dialog-title>
+        <mat-icon>timeline</mat-icon>
+        Candidate Status Journey
+    </h2>
+    <div class="candidate-meta">
+        <span class="meta-item"><mat-icon>person</mat-icon> {{ candidate.name }}</span>
+        <span class="meta-item"><mat-icon>work</mat-icon> Job ID: {{ candidate.jobId }}</span>
+    </div>
+    <button mat-icon-button (click)="close()" class="close-button">
+        <mat-icon>close</mat-icon>
+    </button>
+</div>
+
+<mat-dialog-content class="dialog-content">
+    <div class="loading-state" *ngIf="loading">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Loading journey...</p>
+    </div>
+
+    <div class="timeline-container" *ngIf="!loading">
+        <div class="timeline">
+            <div class="timeline-item" *ngFor="let audit of auditLogs; let last = last">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <span class="status-label" [ngClass]="getStatusClass(audit.status)">
+                            {{ audit.status }}
+                        </span>
+                        <span class="date">{{ formatDate(audit.created_at) }}</span>
+                    </div>
+
+                    <div class="timeline-body">
+                        <div class="scores-row"
+                            *ngIf="audit.shortlisting_score || audit.ai_score || audit.screening_score">
+                            <div class="score-chip" *ngIf="audit.shortlisting_score">
+                                <span class="label">Shortlist:</span>
+                                <span class="value" [style.color]="getScoreColor(audit.shortlisting_score)">{{
+                                    audit.shortlisting_score }}</span>
+                            </div>
+                            <div class="score-chip" *ngIf="audit.ai_score">
+                                <span class="label">AI:</span>
+                                <span class="value" [style.color]="getScoreColor(audit.ai_score)">{{ audit.ai_score
+                                    }}</span>
+                            </div>
+                            <div class="score-chip" *ngIf="audit.screening_score">
+                                <span class="label">Screen:</span>
+                                <span class="value" [style.color]="getScoreColor(audit.screening_score)">{{
+                                    audit.screening_score }}</span>
+                            </div>
+                        </div>
+
+                        <div class="comments-block shortlisting" *ngIf="audit.shortlisting_comments">
+                            <div class="comment-title"><mat-icon>assignment</mat-icon> Shortlisting Notes</div>
+                            <p>{{ audit.shortlisting_comments }}</p>
+                        </div>
+
+                        <div class="comments-block ai" *ngIf="audit.ai_comments">
+                            <div class="comment-title"><mat-icon>psychology</mat-icon> AI Analysis</div>
+                            <p>{{ audit.ai_comments }}</p>
+                        </div>
+
+                        <div class="comments-block screening" *ngIf="audit.screening_comments">
+                            <div class="comment-title"><mat-icon>phone_in_talk</mat-icon> Screening Notes</div>
+                            <p>{{ audit.screening_comments }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</mat-dialog-content>

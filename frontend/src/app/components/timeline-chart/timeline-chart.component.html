@@ -1,0 +1,9 @@
+<div class="chart-container">
+    <canvas baseChart [data]="lineChartData" [options]="lineChartOptions" type="line">
+    </canvas>
+</div>
+
+<div *ngIf="!timelineData || timelineData.length === 0" class="no-data">
+    <mat-icon>timeline</mat-icon>
+    <p>No timeline data available</p>
+</div>

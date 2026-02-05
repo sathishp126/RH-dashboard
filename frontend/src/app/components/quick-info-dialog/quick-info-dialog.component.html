@@ -1,0 +1,82 @@
+<div class="dialog-header premium-header">
+    <h2 mat-dialog-title>
+        <mat-icon>info</mat-icon>
+        Candidate Quick Info
+    </h2>
+    <button mat-icon-button (click)="close()" class="close-button">
+        <mat-icon>close</mat-icon>
+    </button>
+</div>
+
+<mat-dialog-content class="dialog-content">
+    <div class="loading-state" *ngIf="loading">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Loading info...</p>
+    </div>
+
+    <div class="info-container" *ngIf="!loading">
+        <!-- Summary Section -->
+        <div class="summary-card">
+            <div class="summary-header">
+                <mat-icon>person</mat-icon> Candidate: {{ candidate.candidateId }} | Job: {{ candidate.jobId }}
+            </div>
+            <div class="summary-grid">
+                <div class="item">
+                    <strong>Status:</strong>
+                    <span class="status-badge" [ngClass]="getStatusClass(candidate.status)">{{ candidate.status
+                        }}</span>
+                </div>
+                <div class="item">
+                    <strong>Company ID:</strong> {{ candidate.orgId || '—' }}
+                </div>
+                <div class="item">
+                    <strong>Created:</strong> {{ formatDate(candidate.createdAt) }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Mini Timeline Section for Quick Info -->
+        <div class="mini-timeline">
+            <h4><mat-icon>history</mat-icon> Recent Activity</h4>
+
+            <!-- Shortlisting Item -->
+            <div class="timeline-row" *ngIf="candidate.shortlistedAt">
+                <div class="icon green"><mat-icon>check_circle</mat-icon></div>
+                <div class="content">
+                    <div class="row-header">
+                        <strong class="green-text">Shortlisting</strong>
+                        <span class="date">{{ formatDate(candidate.shortlistedAt) }}</span>
+                    </div>
+                    <div class="score">Score: <strong>{{ candidate.shortlistingScore }}/100</strong></div>
+                    <p class="comment" *ngIf="candidate.shortlistingComments">{{ candidate.shortlistingComments }}</p>
+                </div>
+            </div>
+
+            <!-- AI Scoring Item -->
+            <div class="timeline-row" *ngIf="candidate.aiScoredAt">
+                <div class="icon purple"><mat-icon>psychology</mat-icon></div>
+                <div class="content">
+                    <div class="row-header">
+                        <strong class="purple-text">AI Scoring</strong>
+                        <span class="date">{{ formatDate(candidate.aiScoredAt) }}</span>
+                    </div>
+                    <div class="score">Score: <strong>{{ candidate.aiScore }}/100</strong></div>
+                    <p class="comment" *ngIf="candidate.aiComments">{{ candidate.aiComments }}</p>
+                </div>
+            </div>
+
+            <!-- Screening Item -->
+            <div class="timeline-row" *ngIf="candidate.screenedAt">
+                <div class="icon yellow"><mat-icon>phone_in_talk</mat-icon></div>
+                <div class="content">
+                    <div class="row-header">
+                        <strong class="yellow-text">Screening Call</strong>
+                        <span class="date">{{ formatDate(candidate.screenedAt) }}</span>
+                    </div>
+                    <div class="score">Score: <strong>{{ candidate.screeningScore }}/100</strong></div>
+                    <p class="comment" *ngIf="candidate.screeningComments">{{ candidate.screeningComments }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</mat-dialog-content>

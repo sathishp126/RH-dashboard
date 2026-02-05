@@ -1,0 +1,203 @@
+.premium-header {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+
+    h2 {
+        margin: 0;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .candidate-meta {
+        font-size: 13px;
+        opacity: 0.9;
+        display: flex;
+        gap: 15px;
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+
+            mat-icon {
+                font-size: 14px;
+                width: 14px;
+                height: 14px;
+            }
+        }
+    }
+
+    .close-button {
+        color: #fff;
+    }
+}
+
+.dialog-content {
+    padding: 24px;
+    min-height: 300px;
+}
+
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    color: #17a2b8;
+
+    mat-spinner {
+        margin-bottom: 15px;
+    }
+}
+
+.timeline {
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid #e9ecef;
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 30px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: -26px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #17a2b8;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 1px #17a2b8;
+        }
+
+        .timeline-content {
+            background: #fff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+            .timeline-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 10px;
+
+                .status-label {
+                    padding: 4px 10px;
+                    border-radius: 12px;
+                    font-size: 11px;
+                    font-weight: 600;
+                    text-transform: uppercase;
+
+                    &.status-rejected {
+                        background: #f8d7da;
+                        color: #721c24;
+                    }
+
+                    &.status-shortlisted {
+                        background: #d4edda;
+                        color: #155724;
+                    }
+
+                    &.status-interview {
+                        background: #fff3cd;
+                        color: #856404;
+                    }
+
+                    &.status-default {
+                        background: #e2e3e5;
+                        color: #383d41;
+                    }
+                }
+
+                .date {
+                    font-size: 11px;
+                    color: #95a5a6;
+                }
+            }
+
+            .scores-row {
+                display: flex;
+                gap: 10px;
+                margin-bottom: 10px;
+
+                .score-chip {
+                    background: #f8f9fa;
+                    padding: 4px 8px;
+                    border-radius: 4px;
+                    font-size: 11px;
+
+                    .label {
+                        color: #6c757d;
+                        margin-right: 4px;
+                    }
+
+                    .value {
+                        font-weight: 700;
+                        font-size: 12px;
+                    }
+                }
+            }
+
+            .comments-block {
+                margin-top: 10px;
+                padding: 10px;
+                border-radius: 5px;
+                font-size: 12px;
+
+                .comment-title {
+                    font-weight: 600;
+                    margin-bottom: 4px;
+                    display: flex;
+                    align-items: center;
+                    gap: 5px;
+                    font-size: 11px;
+                    opacity: 0.8;
+
+                    mat-icon {
+                        font-size: 14px;
+                        width: 14px;
+                        height: 14px;
+                    }
+                }
+
+                p {
+                    margin: 0;
+                    color: #495057;
+                    line-height: 1.4;
+                }
+
+                &.shortlisting {
+                    background: #f0f8ff;
+                    border-left: 3px solid #28a745;
+                    color: #155724;
+                }
+
+                &.ai {
+                    background: #f9f0ff;
+                    border-left: 3px solid #A966BD;
+                    color: #440044;
+                }
+
+                &.screening {
+                    background: #fff3cd;
+                    border-left: 3px solid #ffc107;
+                    color: #856404;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,362 @@
+// Dark Modern SaaS Variables
+$bg-dark: #0f172a;
+$bg-card: #1e293b;
+$bg-hover: #334155;
+$text-main: #f8fafc;
+$text-muted: #94a3b8;
+$accent-primary: #6366f1;
+$border-color: #334155;
+
+// Container - Transparent
+.candidate-dashboard-container {
+    padding: 0;
+    background-color: transparent;
+    min-height: auto;
+    font-family: 'Inter', sans-serif;
+}
+
+// 1. KPI Cards Row
+.kpi-cards-row {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+    flex-wrap: nowrap; // Force single row if possible, or handle responsive better
+    overflow-x: auto; // Allow scroll on very small screens
+    padding-bottom: 4px; // Space for shadow
+
+    .kpi-card {
+        flex: 1;
+        min-width: 200px; // Reduce min-width to fit 4
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba($border-color, 0.5);
+        background: $bg-card;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        height: 100%; // consistent height
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+        }
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+            border-color: rgba($accent-primary, 0.5);
+        }
+
+        ::ng-deep .mat-card-content {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            height: 100%;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            width: 80px; // Smaller chart
+            height: 80px;
+            flex-shrink: 0;
+
+            .inner-text {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+
+                .number {
+                    display: block;
+                    font-size: 18px; // Clear number
+                    font-weight: 800;
+                    color: $text-main;
+                    line-height: 1;
+                    margin-bottom: 2px;
+                }
+
+                .label {
+                    display: block;
+                    font-size: 9px;
+                    color: $text-muted;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    font-weight: 600;
+                }
+            }
+        }
+
+        .card-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            .card-title {
+                font-size: 13px;
+                font-weight: 700; // Bolder title
+                color: $text-muted;
+                margin: 0 0 8px 0;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+            }
+
+            .stats-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+
+                li {
+                    font-size: 14px;
+                    color: $text-main;
+                    margin-bottom: 0;
+                    display: flex;
+                    align-items: center;
+                    font-weight: 600;
+
+                    .dot {
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 50%;
+                        display: inline-block;
+                        margin-right: 10px;
+                        flex-shrink: 0;
+                        box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+
+                        &.blue {
+                            background-color: #4285F4;
+                            box-shadow: 0 0 8px rgba(66, 133, 244, 0.4);
+                        }
+
+                        &.purple {
+                            background-color: #a855f7;
+                            box-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
+                        }
+
+                        &.pink {
+                            background-color: #ef4444;
+                            box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+                        }
+
+                        &.yellow {
+                            background-color: #eab308;
+                            box-shadow: 0 0 8px rgba(234, 179, 8, 0.4);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+
+// Charts Row
+.charts-row {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+
+    .chart-card {
+        flex: 1;
+        background: $bg-card;
+        border: 1px solid rgba($border-color, 0.5);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        min-width: 300px;
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+
+            h3 {
+                font-size: 14px;
+                font-weight: 600;
+                color: $text-main;
+                margin: 0;
+            }
+
+            mat-icon {
+                color: $text-muted;
+                font-size: 20px;
+            }
+        }
+
+        .chart-container {
+            height: 250px;
+            position: relative;
+
+            &.donut-container {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                .center-text {
+                    position: absolute;
+                    text-align: center;
+                    pointer-events: none;
+
+                    .val {
+                        display: block;
+                        font-size: 24px;
+                        font-weight: 700;
+                        color: $text-main;
+                    }
+
+                    .lbl {
+                        display: block;
+                        font-size: 12px;
+                        color: $text-muted;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// 2. Main Content Area
+.main-content {
+    background: $bg-card;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba($border-color, 0.5);
+    overflow: hidden;
+}
+
+// Toolbar (Chips + Search)
+.tool-bar {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid $border-color;
+    padding: 12px 24px;
+    background: rgba($bg-card, 0.95);
+    backdrop-filter: blur(8px);
+    gap: 0; // Use spacer
+
+    .filter-chips {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+
+        .chip {
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid transparent; // Invisible border for sizing
+            border-radius: 6px; // Tab-like shape rather than round pill
+            font-size: 13px;
+            font-weight: 600;
+            color: $text-muted;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+
+            .count {
+                background: rgba($bg-hover, 0.5);
+                padding: 2px 6px;
+                border-radius: 4px;
+                font-size: 11px;
+                margin-left: 6px;
+                color: $text-muted;
+            }
+
+            &:hover {
+                color: $text-main;
+                background: rgba($bg-hover, 0.3);
+            }
+
+            &.active {
+                background: rgba($accent-primary, 0.1);
+                color: $accent-primary;
+                border-bottom: 2px solid $accent-primary;
+                border-radius: 6px 6px 0 0; // Tab-like
+                margin-bottom: -13px; // Pull down to cover border
+                padding-bottom: 21px; // Compensate
+                border-bottom-width: 2px;
+
+                .count {
+                    background: $accent-primary;
+                    color: white;
+                }
+            }
+        }
+    }
+
+    .spacer {
+        flex: 1;
+        min-width: 24px;
+    }
+
+    .search-box {
+        display: flex;
+        align-items: center;
+        background: $bg-dark;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid $border-color;
+        transition: all 0.2s;
+        margin-left: 24px; // Explicit gap from left
+        width: 300px; // Fixed width for stability
+
+        &:focus-within {
+            border-color: $accent-primary;
+            box-shadow: 0 0 0 2px rgba($accent-primary, 0.2);
+        }
+
+        mat-icon {
+            font-size: 18px;
+            color: $text-muted;
+            margin-right: 8px;
+        }
+
+        input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 13px;
+            color: $text-main;
+            width: 240px;
+
+            &::placeholder {
+                color: darken($text-muted, 15%);
+            }
+        }
+    }
+}
+
+// Table Wrapper
+.premium-table-container {
+    padding: 0;
+
+    .table-wrapper-light {
+        // Enforce dark style override on the candidate table if it's using default styles
+        // We'll trust CandidatesTable adapts or use global override if needed
+    }
+}
+
+.loading-state {
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: $text-muted;
+
+    p {
+        margin-top: 16px;
+        font-weight: 500;
+    }
+}

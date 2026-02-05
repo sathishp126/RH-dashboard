@@ -1,0 +1,68 @@
+<div class="dialog-header job-header">
+    <h2 mat-dialog-title>
+        <mat-icon>work</mat-icon>
+        Job Details: #{{ job.jobId }}
+    </h2>
+    <div class="header-actions">
+        <span class="status-badge" [class.open]="job.status === 'Open'">{{ job.status }}</span>
+        <button mat-icon-button (click)="close()" class="close-button">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+</div>
+
+<mat-dialog-content class="dialog-content">
+
+    <div class="main-info">
+        <h3 class="job-title">{{ job.title }}</h3>
+        <p class="company"><mat-icon>business</mat-icon> {{ job.company }} &bull; {{ job.location }}</p>
+    </div>
+
+    <div class="info-grid">
+        <div class="info-card">
+            <span class="label">Job Type</span>
+            <span class="value">{{ job.type }}</span>
+        </div>
+        <div class="info-card">
+            <span class="label">Work Mode</span>
+            <span class="value">{{ job.workMode }}</span>
+        </div>
+        <div class="info-card">
+            <span class="label">Experience</span>
+            <span class="value">{{ job.experience }}</span>
+        </div>
+        <div class="info-card">
+            <span class="label">Salary</span>
+            <span class="value">{{ job.salaryRange }}</span>
+        </div>
+        <div class="info-card">
+            <span class="label">Sector</span>
+            <span class="value">{{ job.sector }}</span>
+        </div>
+        <div class="info-card">
+            <span class="label">Openings</span>
+            <span class="value">{{ job.openings }}</span>
+        </div>
+    </div>
+
+    <div class="dates-section">
+        <div class="date-item">
+            <span class="label">Posted Date:</span> {{ job.postedDate }}
+        </div>
+        <div class="date-item">
+            <span class="label">Closing Date:</span> {{ job.closingDate }}
+        </div>
+    </div>
+
+    <div class="description-stub">
+        <h4>Job Description</h4>
+        <p>This is a placeholder for the full job description. The job involves working with modern technologies to
+            deliver high-quality solutions.</p>
+    </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-stroked-button (click)="close()">Close</button>
+    <button mat-raised-button color="primary">Edit Job</button>
+</mat-dialog-actions>

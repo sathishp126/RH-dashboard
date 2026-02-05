@@ -1,0 +1,224 @@
+// Dark Modern SaaS Variables
+$bg-dark: #0f172a;
+$bg-card: #1e293b;
+$bg-hover: #334155;
+$text-main: #f8fafc;
+$text-muted: #94a3b8;
+$accent-primary: #6366f1;
+$border-color: #334155;
+
+.table-container {
+    background: transparent; // Was #fff
+    border-radius: 8px;
+    box-shadow: none; // Handled by shell
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 1px solid rgba($border-color, 0.5);
+    transition: all 0.3s ease;
+
+    &:hover {
+        border-color: rgba($accent-primary, 0.3);
+    }
+}
+
+.candidates-table {
+    width: 100%;
+    background: transparent;
+
+    th.mat-header-cell {
+        background: rgba($bg-dark, 0.8); // Darker header
+        color: $text-muted;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 11px;
+        letter-spacing: 0.8px;
+        border-bottom: 1px solid $border-color;
+        padding: 16px 24px;
+        vertical-align: middle;
+        text-align: center;
+        white-space: nowrap;
+
+        ::ng-deep .mat-sort-header-content {
+            justify-content: center;
+        }
+
+        ::ng-deep .mat-sort-header-arrow {
+            color: $text-muted;
+        }
+    }
+
+    td.mat-cell {
+        vertical-align: middle;
+        padding: 16px 24px; // More breathing room
+        border-bottom: 1px solid $border-color;
+        text-align: center;
+        font-size: 14px; // readable
+        color: $text-main;
+        white-space: nowrap; // Prevent text wrapping
+
+        &.text-left {
+            text-align: left;
+        }
+    }
+
+    tr.mat-row {
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: rgba($bg-hover, 0.4);
+        }
+    }
+}
+
+// Badges & Labels
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    font-size: 11px;
+    border-radius: 50px; // Pill shape
+    font-weight: 700;
+    text-transform: capitalize; // Fix ALL CAPS
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    min-width: 90px;
+    line-height: 1;
+    white-space: nowrap;
+
+    &.status-rejected {
+        background: rgba(239, 68, 68, 0.2); // Red
+        color: #fca5a5;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    &.status-interview {
+        background: rgba(234, 179, 8, 0.2); // Amber
+        color: #fde047;
+        border: 1px solid rgba(234, 179, 8, 0.2);
+    }
+
+    &.status-shortlisted {
+        background: rgba(34, 197, 94, 0.2); // Green
+        color: #86efac;
+        border: 1px solid rgba(34, 197, 94, 0.2);
+    }
+
+    &.status-new {
+        background: rgba(59, 130, 246, 0.2); // Blue
+        color: #93c5fd;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    &.status-hired {
+        background: rgba(16, 185, 129, 0.2); // Emerald
+        color: #6ee7b7;
+        border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    &.status-default {
+        background: $bg-hover;
+        color: $text-muted;
+        border: 1px solid $border-color;
+    }
+}
+
+.score-badge {
+    font-weight: bold;
+    font-size: 14px;
+
+    // Glow effects
+    &.score-high {
+        color: #4ade80;
+        text-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
+    }
+
+    &.score-medium {
+        color: #facc15;
+    }
+
+    &.score-low {
+        color: #f87171;
+    }
+}
+
+// ID Columns
+.id-text {
+    font-weight: 600;
+    color: #cbd5e1; // Light slate
+}
+
+// Action Buttons
+.action-btn {
+    padding: 4px !important;
+    min-width: 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+    line-height: 24px !important;
+    margin-right: 4px !important;
+    border-radius: 6px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    background: transparent;
+
+    mat-icon {
+        font-size: 16px;
+        width: 16px;
+        height: 16px;
+        line-height: 16px;
+        color: $text-muted;
+    }
+
+    &:hover {
+        background: $bg-hover;
+
+        mat-icon {
+            color: $text-main;
+        }
+    }
+
+    &.btn-info {
+        &:hover {
+            background: rgba(168, 85, 247, 0.2);
+            border-color: rgba(168, 85, 247, 0.4);
+
+            mat-icon {
+                color: #d8b4fe;
+            }
+        }
+    }
+
+    &.btn-journey {
+        &:hover {
+            background: rgba(6, 182, 212, 0.2);
+            border-color: rgba(6, 182, 212, 0.4);
+
+            mat-icon {
+                color: #67e8f9;
+            }
+        }
+    }
+}
+
+.no-data {
+    text-align: center;
+    padding: 60px 20px;
+    color: $text-muted;
+
+    mat-icon {
+        font-size: 64px;
+        width: 64px;
+        height: 64px;
+        margin-bottom: 20px;
+        opacity: 0.3;
+        color: $bg-hover;
+    }
+
+    p {
+        font-size: 16px;
+        color: $text-muted;
+    }
+}

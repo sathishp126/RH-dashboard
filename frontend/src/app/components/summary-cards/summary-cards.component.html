@@ -1,0 +1,41 @@
+<div class="summary-cards">
+    <mat-card class="summary-card total-card">
+        <div class="card-icon">
+            <mat-icon>people</mat-icon>
+        </div>
+        <div class="card-content">
+            <div class="card-value">{{ summary.totalCandidates }}</div>
+            <div class="card-label">Total Candidates</div>
+        </div>
+    </mat-card>
+
+    <mat-card class="summary-card score-card" [ngClass]="getScoreColor(summary.avgScores.shortlisting)">
+        <div class="card-icon">
+            <mat-icon>star</mat-icon>
+        </div>
+        <div class="card-content">
+            <div class="card-value">{{ summary.avgScores.shortlisting }}</div>
+            <div class="card-label">Avg Shortlisting Score</div>
+        </div>
+    </mat-card>
+
+    <mat-card class="summary-card score-card" [ngClass]="getScoreColor(summary.avgScores.ai)">
+        <div class="card-icon">
+            <mat-icon>psychology</mat-icon>
+        </div>
+        <div class="card-content">
+            <div class="card-value">{{ summary.avgScores.ai }}</div>
+            <div class="card-label">Avg AI Score</div>
+        </div>
+    </mat-card>
+
+    <mat-card class="summary-card score-card" [ngClass]="getScoreColor(summary.avgScores.screening)">
+        <div class="card-icon">
+            <mat-icon>fact_check</mat-icon>
+        </div>
+        <div class="card-content">
+            <div class="card-value">{{ summary.avgScores.screening }}</div>
+            <div class="card-label">Avg Screening Score</div>
+        </div>
+    </mat-card>
+</div>

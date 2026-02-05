@@ -1,0 +1,9 @@
+<div class="chart-container">
+    <canvas baseChart [data]="doughnutChartData" [options]="doughnutChartOptions" type="doughnut">
+    </canvas>
+</div>
+
+<div *ngIf="!statusCounts || statusCounts.length === 0" class="no-data">
+    <mat-icon>info</mat-icon>
+    <p>No status data available</p>
+</div>

@@ -1,0 +1,184 @@
+<div class="dialog-header">
+    <h2 mat-dialog-title>
+        <mat-icon>person</mat-icon>
+        Candidate Profile
+    </h2>
+    <button mat-icon-button (click)="close()" class="close-button">
+        <mat-icon>close</mat-icon>
+    </button>
+</div>
+
+<mat-dialog-content class="dialog-content">
+    <!-- Personal Information -->
+    <mat-card class="info-section">
+        <mat-card-header>
+            <mat-card-title>
+                <mat-icon>badge</mat-icon>
+                Personal Information
+            </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Name:</span>
+                    <span class="value">{{ candidate.name }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Email:</span>
+                    <span class="value">{{ candidate.email }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Phone:</span>
+                    <span class="value">{{ candidate.phone }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Location:</span>
+                    <span class="value">{{ candidate.location }}</span>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <!-- Professional Summary -->
+    <mat-card class="info-section">
+        <mat-card-header>
+            <mat-card-title>
+                <mat-icon>work</mat-icon>
+                Professional Summary
+            </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Current Company:</span>
+                    <span class="value">{{ candidate.currentCompany }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Current Role:</span>
+                    <span class="value">{{ candidate.currentRole }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Total Experience:</span>
+                    <span class="value">{{ candidate.totalExperience }} years</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Job ID:</span>
+                    <span class="value">{{ candidate.jobId }}</span>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <!-- Skills -->
+    <mat-card class="info-section">
+        <mat-card-header>
+            <mat-card-title>
+                <mat-icon>code</mat-icon>
+                Skills
+            </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <div class="skills-section">
+                <div class="skill-category" *ngIf="candidate.primarySkills && candidate.primarySkills.length > 0">
+                    <h4>Primary Skills</h4>
+                    <div class="skill-chips">
+                        <mat-chip *ngFor="let skill of candidate.primarySkills" class="skill-chip primary">
+                            {{ skill }}
+                        </mat-chip>
+                    </div>
+                </div>
+
+                <div class="skill-category" *ngIf="candidate.frameworks && candidate.frameworks.length > 0">
+                    <h4>Frameworks</h4>
+                    <div class="skill-chips">
+                        <mat-chip *ngFor="let framework of candidate.frameworks" class="skill-chip framework">
+                            {{ framework }}
+                        </mat-chip>
+                    </div>
+                </div>
+
+                <div class="skill-category" *ngIf="candidate.tools && candidate.tools.length > 0">
+                    <h4>Tools</h4>
+                    <div class="skill-chips">
+                        <mat-chip *ngFor="let tool of candidate.tools" class="skill-chip tool">
+                            {{ tool }}
+                        </mat-chip>
+                    </div>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <!-- Scores & Status -->
+    <mat-card class="info-section">
+        <mat-card-header>
+            <mat-card-title>
+                <mat-icon>assessment</mat-icon>
+                Scores & Status
+            </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <div class="scores-grid">
+                <div class="score-item">
+                    <span class="score-label">Shortlisting Score</span>
+                    <span class="score-value" [ngClass]="getScoreClass(candidate.shortlistingScore)">
+                        {{ candidate.shortlistingScore }}
+                    </span>
+                    <span class="score-date">{{ formatDate(candidate.shortlistedAt) }}</span>
+                </div>
+
+                <div class="score-item">
+                    <span class="score-label">AI Score</span>
+                    <span class="score-value" [ngClass]="getScoreClass(candidate.aiScore)">
+                        {{ candidate.aiScore }}
+                    </span>
+                    <span class="score-date">{{ formatDate(candidate.aiScoredAt) }}</span>
+                </div>
+
+                <div class="score-item">
+                    <span class="score-label">Screening Score</span>
+                    <span class="score-value" [ngClass]="getScoreClass(candidate.screeningScore)">
+                        {{ candidate.screeningScore }}
+                    </span>
+                    <span class="score-date">{{ formatDate(candidate.screenedAt) }}</span>
+                </div>
+            </div>
+
+            <div class="status-info">
+                <span class="label">Current Status:</span>
+                <span class="status-value">{{ candidate.status }}</span>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <!-- Comments -->
+    <mat-card class="info-section"
+        *ngIf="candidate.aiComments || candidate.shortlistingComments || candidate.screeningComments">
+        <mat-card-header>
+            <mat-card-title>
+                <mat-icon>comment</mat-icon>
+                Comments
+            </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <div class="comment-section" *ngIf="candidate.shortlistingComments">
+                <h4>Shortlisting Comments</h4>
+                <p>{{ candidate.shortlistingComments }}</p>
+            </div>
+
+            <div class="comment-section" *ngIf="candidate.aiComments">
+                <h4>AI Comments</h4>
+                <p class="ai-comment">{{ candidate.aiComments }}</p>
+            </div>
+
+            <div class="comment-section" *ngIf="candidate.screeningComments">
+                <h4>Screening Comments</h4>
+                <p>{{ candidate.screeningComments }}</p>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-raised-button color="primary" (click)="close()">Close</button>
+</mat-dialog-actions>

@@ -1,0 +1,100 @@
+<div class="table-container">
+    <table mat-table [dataSource]="dataSource" matSort class="candidates-table">
+
+        <!-- ID Column (Index or Pseudo-ID) -->
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef> ID </th>
+            <td mat-cell *matCellDef="let candidate; let i = index"> {{ 1453 + i }} </td>
+        </ng-container>
+
+        <!-- Candidate ID Column -->
+        <ng-container matColumnDef="candidateId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Candidate ID </th>
+            <td mat-cell *matCellDef="let candidate">
+                <span class="id-text">{{ candidate.candidateId | slice:0:6 }}</span>
+            </td>
+        </ng-container>
+
+        <!-- Job ID Column -->
+        <ng-container matColumnDef="jobId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Job ID </th>
+            <td mat-cell *matCellDef="let candidate"> {{ candidate.jobId }} </td>
+        </ng-container>
+
+        <!-- Status Column -->
+        <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
+            <td mat-cell *matCellDef="let candidate">
+                <span class="status-badge" [ngClass]="getStatusClass(candidate.status)">
+                    {{ candidate.status }}
+                </span>
+            </td>
+        </ng-container>
+
+        <!-- Shortlisting Score Column -->
+        <ng-container matColumnDef="shortlistingScore">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Shortlist Score </th>
+            <td mat-cell *matCellDef="let candidate" class="text-right">
+                <span class="score-badge" [ngClass]="getScoreClass(candidate.shortlistingScore)">
+                    {{ candidate.shortlistingScore ? candidate.shortlistingScore : '—' }}
+                </span>
+            </td>
+        </ng-container>
+
+        <!-- AI Score Column -->
+        <ng-container matColumnDef="aiScore">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> AI Score </th>
+            <td mat-cell *matCellDef="let candidate" class="text-right">
+                <span class="score-badge" [ngClass]="getScoreClass(candidate.aiScore)">
+                    {{ candidate.aiScore ? candidate.aiScore : '—' }}
+                </span>
+            </td>
+        </ng-container>
+
+        <!-- Screening Score Column -->
+        <ng-container matColumnDef="screeningScore">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Screen Score </th>
+            <td mat-cell *matCellDef="let candidate" class="text-right">
+                <span class="score-badge" [ngClass]="getScoreClass(candidate.screeningScore)">
+                    {{ candidate.screeningScore ? candidate.screeningScore : '—' }}
+                </span>
+            </td>
+        </ng-container>
+
+        <!-- Updated Column -->
+        <ng-container matColumnDef="updatedAt">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Updated ▼ </th>
+            <td mat-cell *matCellDef="let candidate"> {{ formatDate(candidate.updatedAt) }} </td>
+        </ng-container>
+
+        <!-- Action Column -->
+        <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Action </th>
+            <td mat-cell *matCellDef="let candidate">
+                <button mat-icon-button class="action-btn btn-info" matTooltip="Quick Info"
+                    (click)="onQuickInfo(candidate, $event)">
+                    <mat-icon>info</mat-icon>
+                </button>
+                <button mat-icon-button class="action-btn btn-journey" matTooltip="Status Journey"
+                    (click)="onStatusJourney(candidate, $event)">
+                    <mat-icon>timeline</mat-icon>
+                </button>
+                <button mat-icon-button class="action-btn btn-info" matTooltip="View Candidate"
+                    (click)="onViewCandidate(candidate, $event)">
+                    <mat-icon>visibility</mat-icon>
+                </button>
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]" [pageSize]="25" showFirstLastButtons>
+    </mat-paginator>
+</div>
+
+<div *ngIf="!candidates || candidates.length === 0" class="no-data">
+    <mat-icon>inbox</mat-icon>
+    <p>No candidates found</p>
+</div>

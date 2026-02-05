@@ -1,0 +1,164 @@
+<div class="candidate-dashboard-container">
+
+    <!-- Top Cards Section - 4 Columns -->
+    <div class="kpi-cards-row">
+
+        <!-- Card 1: Total Candidates -->
+        <mat-card class="kpi-card">
+            <mat-card-content>
+                <div class="chart-wrapper">
+                    <canvas baseChart [data]="totalCandidatesChartData" [options]="donutOptions" [type]="'doughnut'">
+                    </canvas>
+                    <div class="inner-text">
+                        <span class="number count-up-value">{{ totalCount }}</span>
+                        <span class="label">Cand</span>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Candidates</h3>
+                    <ul class="stats-list">
+                        <li><span class="dot blue"></span> All Tracked: <strong>{{ totalCount }}</strong></li>
+                    </ul>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <!-- Card 2: Avg Shortlist Score -->
+        <mat-card class="kpi-card">
+            <mat-card-content>
+                <div class="chart-wrapper">
+                    <canvas baseChart [data]="shortlistChartData" [options]="donutOptions" [type]="'doughnut'">
+                    </canvas>
+                    <div class="inner-text">
+                        <span class="number count-up-value">{{ avgShortlist }}</span>
+                        <span class="label">Avg</span>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Initial Screen</h3>
+                    <ul class="stats-list">
+                        <li><span class="dot pink"></span> Avg Score: <strong>{{ avgShortlist }}</strong></li>
+                    </ul>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <!-- Card 3: Avg AI Score -->
+        <mat-card class="kpi-card">
+            <mat-card-content>
+                <div class="chart-wrapper">
+                    <canvas baseChart [data]="aiScoreChartData" [options]="donutOptions" [type]="'doughnut'">
+                    </canvas>
+                    <div class="inner-text">
+                        <span class="number count-up-value">{{ avgAi }}</span>
+                        <span class="label">AI</span>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">AI Evaluation</h3>
+                    <ul class="stats-list">
+                        <li><span class="dot yellow"></span> Avg Score: <strong>{{ avgAi }}</strong></li>
+                    </ul>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <!-- Card 4: Avg Manual Screen Score -->
+        <mat-card class="kpi-card">
+            <mat-card-content>
+                <div class="chart-wrapper">
+                    <canvas baseChart [data]="screenScoreChartData" [options]="donutOptions" [type]="'doughnut'">
+                    </canvas>
+                    <div class="inner-text">
+                        <span class="number count-up-value">{{ avgScreen }}</span>
+                        <span class="label">Screen</span>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Manual Screen</h3>
+                    <ul class="stats-list">
+                        <li><span class="dot purple"></span> Avg Score: <strong>{{ avgScreen }}</strong></li>
+                    </ul>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+    </div>
+
+    <!-- Charts Row -->
+    <div class="charts-row animate-enter delay-2">
+
+        <!-- Funnel Chart -->
+        <mat-card class="chart-card">
+            <div class="card-header">
+                <h3>Pipeline Funnel</h3>
+                <button mat-icon-button><mat-icon>more_horiz</mat-icon></button>
+            </div>
+            <div class="chart-container">
+                <canvas baseChart [data]="funnelChartData" [options]="funnelOptions" [type]="'bar'">
+                </canvas>
+            </div>
+        </mat-card>
+
+        <!-- Status Distribution -->
+        <mat-card class="chart-card">
+            <div class="card-header">
+                <h3>Candidate Status</h3>
+                <button mat-icon-button><mat-icon>more_horiz</mat-icon></button>
+            </div>
+            <div class="chart-container donut-container">
+                <canvas baseChart [data]="statusChartData" [options]="statusOptions" [type]="'doughnut'">
+                </canvas>
+                <div class="center-text">
+                    <span class="val">{{ candidates.length }}</span>
+                    <span class="lbl">Total</span>
+                </div>
+            </div>
+        </mat-card>
+
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content animate-enter delay-3">
+        <!-- Interactive Tool Bar -->
+        <div class="tool-bar">
+            <div class="filter-chips">
+                <div class="chip" [class.active]="activeFilter === 'all'" (click)="setFilter('all')">
+                    All Candidates <span class="count">({{ getAllCount() }})</span>
+                </div>
+                <div class="chip" [class.active]="activeFilter === 'active'" (click)="setFilter('active')">
+                    Active Pipeline <span class="count">({{ getActiveCount() }})</span>
+                </div>
+                <div class="chip" [class.active]="activeFilter === 'rejected'" (click)="setFilter('rejected')">
+                    Rejected <span class="count">({{ getRejectedCount() }})</span>
+                </div>
+            </div>
+
+            <div class="spacer"></div>
+
+            <div class="search-box">
+                <mat-icon>search</mat-icon>
+                <input type="text" placeholder="Search by name, ID, or email..." [(ngModel)]="searchQuery"
+                    (ngModelChange)="applySearch()">
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="premium-table-container">
+            <div class="table-wrapper-light">
+                <app-candidates-table [candidates]="filteredCandidates">
+                </app-candidates-table>
+            </div>
+
+            <div class="loading-state" *ngIf="loading">
+                <mat-spinner diameter="40"></mat-spinner>
+                <p>Loading Candidates...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="loading-state" *ngIf="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading candidates...</p>
+</div>

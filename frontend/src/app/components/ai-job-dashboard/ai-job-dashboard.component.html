@@ -1,0 +1,208 @@
+<div class="job-dashboard-container" *ngIf="summary">
+    <!-- Top Cards Section - 4 Columns -->
+    <div class="kpi-cards-row">
+
+        <!-- Card 1: Total Jobs -->
+        <mat-card class="kpi-card">
+            <mat-card-content>
+                <div class="chart-wrapper">
+                    <canvas baseChart [data]="totalJobsChartData" [options]="donutOptions" [type]="'doughnut'">
+                    </canvas>
+                    <div class="inner-text">
+                        <span class="number">{{ summary.insights.totalJobs }}</span>
+                        <span class="label">Jobs</span>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Job Insights</h3>
+                    <ul class="stats-list">
+                        <li><span class="dot blue"></span> Total Jobs: <strong>{{ summary.insights.totalJobs }}</strong>
+                        </li>
+                    </ul>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <!-- Card 2: Total Positions -->
+        <mat-card class="kpi-card">
+            <mat-card-content>
+                <div class="chart-wrapper">
+                    <canvas baseChart [data]="totalPositionsChartData" [options]="donutOptions" [type]="'doughnut'">
+                    </canvas>
+                    <div class="inner-text">
+                        <span class="number">{{ summary.insights.totalPositions }}</span>
+                        <span class="label">Pos</span>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Positions</h3>
+                    <ul class="stats-list">
+                        <li><span class="dot purple"></span> Total: <strong>{{ summary.insights.totalPositions
+                                }}</strong></li>
+                    </ul>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <!-- Card 3: Active Jobs -->
+        <mat-card class="kpi-card">
+            <mat-card-content>
+                <div class="chart-wrapper">
+                    <canvas baseChart [data]="activeJobsChartData" [options]="donutOptions" [type]="'doughnut'">
+                    </canvas>
+                    <div class="inner-text">
+                        <span class="number">{{ summary.insights.activeJobs }}</span>
+                        <span class="label">Active</span>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Activity</h3>
+                    <ul class="stats-list">
+                        <li><span class="dot pink"></span> Active: <strong>{{ summary.insights.activeJobs }}</strong>
+                        </li>
+                        <li><span class="dot gray"></span> Inactive: <strong>{{ summary.insights.totalJobs -
+                                summary.insights.activeJobs }}</strong></li>
+                    </ul>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <!-- Card 4: Remote Jobs -->
+        <mat-card class="kpi-card">
+            <mat-card-content>
+                <div class="chart-wrapper">
+                    <canvas baseChart [data]="remoteJobsChartData" [options]="donutOptions" [type]="'doughnut'">
+                    </canvas>
+                    <div class="inner-text">
+                        <span class="number">{{ summary.insights.remoteJobs }}</span>
+                        <span class="label">Remote</span>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h3 class="card-title">Remote</h3>
+                    <ul class="stats-list">
+                        <li><span class="dot yellow"></span> Remote: <strong>{{ summary.insights.remoteJobs }}</strong>
+                        </li>
+                        <li><span class="dot gray"></span> Onsite: <strong>{{ summary.insights.totalJobs -
+                                summary.insights.remoteJobs }}</strong></li>
+                    </ul>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Interactive Tool Bar -->
+        <div class="tool-bar">
+            <div class="filter-chips">
+                <div class="chip" [class.active]="activeFilter === 'all'" (click)="setFilter('all')">
+                    All Jobs <span class="count">({{ originalJobs.length }})</span>
+                </div>
+                <div class="chip" [class.active]="activeFilter === 'active'" (click)="setFilter('active')">
+                    Active <span class="count">({{ summary.insights.activeJobs }})</span>
+                </div>
+                <div class="chip" [class.active]="activeFilter === 'closed'" (click)="setFilter('closed')">
+                    Closed <span class="count">({{ summary.insights.totalJobs - summary.insights.activeJobs }})</span>
+                </div>
+            </div>
+
+            <div class="spacer"></div>
+
+            <div class="search-box">
+                <mat-icon>search</mat-icon>
+                <input type="text" placeholder="Search jobs...">
+            </div>
+
+            <button mat-flat-button color="primary" class="add-btn"><mat-icon>add</mat-icon> Post Job</button>
+        </div>
+
+        <div class="premium-table-container">
+            <table mat-table [dataSource]="dataSource" class="premium-table">
+
+                <!-- Job Title Column -->
+                <ng-container matColumnDef="title">
+                    <th mat-header-cell *matHeaderCellDef> Job Title </th>
+                    <td mat-cell *matCellDef="let job">
+                        <div class="job-info-cell">
+                            <div class="logo-placeholder">{{ job.company.charAt(0) }}</div>
+                            <div class="text-content">
+                                <span class="job-title">{{ job.title }}</span>
+                                <span class="job-sub">{{ job.jobId }} • {{ job.type }}</span>
+                            </div>
+                        </div>
+                    </td>
+                </ng-container>
+
+                <!-- Location Column -->
+                <ng-container matColumnDef="location">
+                    <th mat-header-cell *matHeaderCellDef> Location </th>
+                    <td mat-cell *matCellDef="let job"> {{ job.location || 'Remote' }} </td>
+                </ng-container>
+
+                <!-- Status Column -->
+                <ng-container matColumnDef="status">
+                    <th mat-header-cell *matHeaderCellDef> Status </th>
+                    <td mat-cell *matCellDef="let job">
+                        <span class="status-badge" [ngClass]="{
+                            'status-new': job.status === 'Active',
+                            'status-rejected': job.status === 'Closed'
+                        }">{{ job.status }}</span>
+                    </td>
+                </ng-container>
+
+                <!-- Candidates (Mocked) -->
+                <ng-container matColumnDef="candidates">
+                    <th mat-header-cell *matHeaderCellDef> Total Candidates </th>
+                    <td mat-cell *matCellDef="let job" class="text-center"> {{ job.openings * 12 }} </td>
+                </ng-container>
+
+                <!-- Pipeline (Mocked) -->
+                <ng-container matColumnDef="pipeline">
+                    <th mat-header-cell *matHeaderCellDef> Pipeline </th>
+                    <td mat-cell *matCellDef="let job" class="text-center"> {{ job.openings * 4 }} </td>
+                </ng-container>
+
+                <!-- Offers (Mocked) -->
+                <ng-container matColumnDef="offers">
+                    <th mat-header-cell *matHeaderCellDef> Offers </th>
+                    <td mat-cell *matCellDef="let job" class="text-center"> {{ job.status === 'Closed' ? job.openings :
+                        0
+                        }} </td>
+                </ng-container>
+
+                <!-- Hires (Mocked) -->
+                <ng-container matColumnDef="hires">
+                    <th mat-header-cell *matHeaderCellDef> Hires </th>
+                    <td mat-cell *matCellDef="let job" class="text-center"> {{ job.status === 'Closed' ? job.openings :
+                        0
+                        }} </td>
+                </ng-container>
+
+                <!-- Actions -->
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef> Action </th>
+                    <td mat-cell *matCellDef="let job">
+                        <button mat-icon-button class="action-btn" (click)="onViewJob(job)">
+                            <mat-icon>visibility</mat-icon>
+                        </button>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+
+            <mat-paginator [pageSizeOptions]="[10, 20, 50]" [pageSize]="10" showFirstLastButtons
+                class="premium-paginator">
+            </mat-paginator>
+        </div>
+    </div>
+</div>
+
+<div class="loading-state" *ngIf="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Loading jobs...</p>
+</div>

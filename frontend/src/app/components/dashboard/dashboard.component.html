@@ -1,0 +1,48 @@
+<div class="saas-layout">
+
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="logo-icon">AI</div>
+            <span class="brand-name">Recruit<span class="highlight">Hub</span></span>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-section">
+                <span class="section-label">WORKSPACES</span>
+                <a class="nav-item" [class.active]="currentView === 'jobs'" (click)="setView('jobs')">
+                    <mat-icon>work</mat-icon>
+                    <span>AI Jobs</span>
+                </a>
+                <a class="nav-item" [class.active]="currentView === 'candidates'" (click)="setView('candidates')">
+                    <mat-icon>people</mat-icon>
+                    <span>AI Candidates</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- No Footer/Admin/Settings as requested -->
+    </aside>
+
+    <!-- Main Content Body -->
+    <main class="main-body">
+        <!-- Top Header (Minimal) -->
+        <header class="top-header">
+            <div class="page-info">
+                <h1 class="page-title">{{ getPageTitle() }}</h1>
+            </div>
+            <!-- Search removed from here, moving to dashboards -->
+        </header>
+
+        <!-- Dynamic Content -->
+        <div class="content-scrollable">
+            <app-ai-job-dashboard *ngIf="currentView === 'jobs'" class="view-component"></app-ai-job-dashboard>
+            <app-ai-candidate-dashboard *ngIf="currentView === 'candidates'"
+                class="view-component"></app-ai-candidate-dashboard>
+        </div>
+    </main>
+
+    <!-- Right Insights Panel (Future) -->
+    <!-- <aside class="insights-panel"></aside> -->
+
+</div>
